@@ -5,6 +5,7 @@
 @import './tokens.css';
 @import './base.css';
 @import '../sections/botao.css';
+@import '../sections/abertura.css';
 @import '../sections/barra.css';
 @import '../sections/hero.css';
 @import '../sections/manifesto.css';

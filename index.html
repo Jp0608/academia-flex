@@ -22,13 +22,17 @@
       document.querySelector('meta[name="theme-color"]').content = FUNDOS[tema];
       d.classList.add('js');
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
-      setTimeout(function () { if (!window.__flexViva) { d.classList.remove('js'); d.classList.add('sem-peca'); } }, 4000);
+      // a abertura roda a cada visita, menos com movimento reduzido ou com link direto para uma seção
+      if (location.hash || d.classList.contains('reduzido')) d.classList.add('sem-abertura');
+      setTimeout(function () { if (!window.__flexViva) { d.classList.remove('js'); d.classList.add('sem-peca', 'sem-abertura'); } }, 4000);
     })();
   </script>
   <style>
     html { background: #07080b; color: #f3f1ec; }
     body { margin: 0; }
     .js .marco, .js .sobe { opacity: 0; }
+    .abertura { display: none; }
+    .js:not(.sem-abertura) .abertura { display: grid; position: fixed; inset: 0; z-index: 200; background: #07080b; }
   </style>
   <link rel="stylesheet" href="/src/styles/site.css">
   <!-- sem JavaScript: um anel desenhado no lugar do "O" que a peça 3D ocuparia -->
@@ -40,6 +44,8 @@
 </head>
 <body>
   <a class="pular" href="#sobre">Pular para o conteúdo</a>
+
+  <!-- @secao abertura -->
 
   <!-- @secao barra -->
 

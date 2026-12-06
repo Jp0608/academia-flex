@@ -1,0 +1,21 @@
+<!-- Abertura: a foto do salão em tela cheia, um esmaecimento para o escuro e a marca desenhada (o hexágono, ACADEMIA
+     letra a letra e FLEX traçado em laranja). Depois a cortina sobe e mostra o site. Um toque, uma tecla ou a roda
+     pulam. Some sem JS, com movimento reduzido e quando o link já aponta para uma seção. -->
+<div class="abertura" aria-hidden="true">
+  <picture class="abertura__foto">
+    <source media="(max-width: 760px)" srcset="./fotos/hero-celular.webp" width="720" height="1281">
+    <img src="./fotos/hero.webp" srcset="./fotos/hero-900.webp 900w, ./fotos/hero.webp 1672w" sizes="100vw" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="abertura__veu"></div>
+  <div class="abertura__marca">
+    <svg class="abertura__selo" viewBox="0 0 40 40">
+      <path class="abertura__hex" d="M20 3.5 34.3 11.75v16.5L20 36.5 5.7 28.25v-16.5Z" pathLength="1" fill="none" stroke="var(--acento)" stroke-width="2.6" stroke-linejoin="round"/>
+      <g class="abertura__kb"><circle cx="20" cy="22.5" r="6.4" fill="var(--tinta)"/><path d="M15.6 17.2a4.4 4.4 0 0 1 8.8 0" fill="none" stroke="var(--tinta)" stroke-width="2.6"/></g>
+    </svg>
+    <svg class="abertura__nome" viewBox="0 0 1000 560">
+      <text class="abertura__academia" x="500" y="118" text-anchor="middle"><tspan style="--i:0">A</tspan><tspan style="--i:1">C</tspan><tspan style="--i:2">A</tspan><tspan style="--i:3">D</tspan><tspan style="--i:4">E</tspan><tspan style="--i:5">M</tspan><tspan style="--i:6">I</tspan><tspan style="--i:7">A</tspan></text>
+      <text class="abertura__flex" x="500" y="520" text-anchor="middle"><tspan style="--i:0">F</tspan><tspan style="--i:1">L</tspan><tspan style="--i:2">E</tspan><tspan style="--i:3">X</tspan></text>
+    </svg>
+    <span class="abertura__linha"></span>
+  </div>
+</div>

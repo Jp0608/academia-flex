@@ -13,10 +13,12 @@ import { horarios } from './motion/horarios.js';
 import { duvidas } from './motion/duvidas.js';
 import { contato } from './motion/contato.js';
 import { criarPercurso } from './motion/percurso.js';
+import { abertura } from './motion/abertura.js';
 
 const html = document.documentElement;
 const canvas = document.querySelector('.peca');
 const lenis = criarScroll();
+const { saida } = abertura({ lenis });
 criarGuia({ lenis });
 scrollbar({ lenis });
 barra();
@@ -27,6 +29,13 @@ const cena = modalidades({ lenis });
 horarios();
 duvidas();
 contato();
+
+// a foto do topo aparece devagar quando termina de chegar (sem JS ela já está à vista)
+const fotoTopo = document.querySelector('.hero__foto img');
+if (fotoTopo) {
+  const mostrar = () => fotoTopo.classList.add('is-carregada');
+  if (fotoTopo.complete) mostrar(); else fotoTopo.addEventListener('load', mostrar, { once: true });
+}
 
 // a peça 3D: o contexto é criado já, antes de esperar as fontes. Sem WebGL2, a página fica inteira, com um anel
 // desenhado no lugar da peça (classe .sem-peca).
@@ -63,11 +72,14 @@ const fontes = Promise.race([
 ]);
 fontes.then(() => {
   medir();
-  entradas.ligar();
-  percurso?.entrar();
   requestAnimationFrame(quadro);
-  requestAnimationFrame(() => canvas.classList.add('is-pronta'));
   window.__flex = { percurso, lenis };
+  // o hero entra (título, texto e a peça 3D) quando a cortina da abertura começa a subir
+  saida.then(() => {
+    entradas.ligar();
+    percurso?.entrar();
+    requestAnimationFrame(() => canvas.classList.add('is-pronta'));
+  });
 });
 
 // a página mudou de tamanho (janela, fonte que chegou, pergunta aberta): mede de novo no quadro seguinte

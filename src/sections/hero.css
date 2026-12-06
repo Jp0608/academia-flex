@@ -45,3 +45,24 @@
 .hero__rotulo { color: var(--acento); }
 .hero__fatos b { white-space: nowrap; }
 .hero__palco { grid-template-columns: minmax(0, 1fr); }
+
+/* Foto do salão atrás da primeira tela: escurecida por cima para o título e o texto lerem bem, e sumindo no fundo
+   da página embaixo. Fica sob o título e sob a peça 3D (z-index automático, primeira no HTML). */
+.hero__foto { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.hero__foto::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgb(7 8 11 / 0.7) 0%, rgb(7 8 11 / 0.3) 30%, rgb(7 8 11 / 0.45) 66%, var(--fundo) 100%),
+    linear-gradient(90deg, rgb(7 8 11 / 0.35) 0%, rgb(7 8 11 / 0) 45%, rgb(7 8 11 / 0.6) 100%);
+}
+.hero__titulo, .hero__fatos { position: relative; }
+.js .hero__foto img { opacity: 0; transform: scale(1.06); transition: opacity 1.2s linear, transform 2.4s var(--entra); }
+.hero__foto img.is-carregada { opacity: 1; transform: none; }
+.reduzido .hero__foto img { transition: none; transform: none; }
+@media (max-width: 760px) {
+  .hero__foto img { object-position: 50% 50%; }
+  .hero__foto::after {
+    background: linear-gradient(180deg, rgb(7 8 11 / 0.72) 0%, rgb(7 8 11 / 0.45) 35%, rgb(7 8 11 / 0.72) 70%, var(--fundo) 100%);
+  }
+}
