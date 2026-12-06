@@ -1,0 +1,50 @@
+<section class="contato secao" id="contato" data-fecho>
+  <div class="miolo contato__miolo">
+    <header class="contato__cabeca">
+      <h2 class="titulo contato__titulo"><span class="mascara"><span class="sobe">Venha conhecer</span></span><span class="mascara"><span class="sobe" style="--i:1">a Flex</span></span></h2>
+      <p class="secao__sub marco" style="--i:2">Escolha a modalidade e o período. A mensagem chega pronta no WhatsApp da academia, é só enviar.</p>
+      <span class="vaga vaga--contato" data-vaga="contato" data-forma="anilha" data-pose="-12 24 0" data-voo="0.6 1"></span>
+      <ul class="contato__dados marco" style="--i:3">
+        <li><span class="rotulo">Telefone</span><a class="rodape__elo" href="tel:+5594984037234">(94) 98403-7234</a></li>
+        <li><span class="rotulo">Instagram</span><a class="rodape__elo" href="https://www.instagram.com/academia_flexx/" target="_blank" rel="noopener">@academia_flexx</a></li>
+        <li><span class="rotulo">Onde fica</span><a class="rodape__elo" href="https://www.google.com/maps/search/?api=1&amp;query=Academia+Flex+Independ%C3%AAncia+Marab%C3%A1+PA" target="_blank" rel="noopener">Independência, Marabá · ver no mapa</a></li>
+      </ul>
+    </header>
+    <form class="pedido marco" style="--i:2" novalidate>
+      <div class="pedido__campos">
+        <label class="campo">
+          <span class="campo__rotulo">Seu nome</span>
+          <input type="text" name="nome" autocomplete="name" required placeholder="Como a gente chama você">
+          <span class="campo__erro" aria-live="polite"></span>
+        </label>
+        <fieldset class="escolha">
+          <legend class="campo__rotulo">O que você quer treinar</legend>
+          <div class="escolha__opcoes escolha__opcoes--muitas">
+            <label><input type="radio" name="modalidade" value="musculação" checked><span>Musculação</span></label>
+            <label><input type="radio" name="modalidade" value="treino funcional"><span>Funcional</span></label>
+            <label><input type="radio" name="modalidade" value="aeróbica"><span>Aeróbica</span></label>
+            <label><input type="radio" name="modalidade" value="zumba"><span>Zumba</span></label>
+            <label><input type="radio" name="modalidade" value="bike indoor"><span>Bike indoor</span></label>
+            <label><input type="radio" name="modalidade" value="boxe funcional"><span>Boxe funcional</span></label>
+            <label><input type="radio" name="modalidade" value="kickboxing"><span>Kickboxing</span></label>
+            <label><input type="radio" name="modalidade" value="ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="escolha">
+          <legend class="campo__rotulo">Período</legend>
+          <div class="escolha__opcoes">
+            <label><input type="radio" name="periodo" value="manhã" checked><span>Manhã</span></label>
+            <label><input type="radio" name="periodo" value="tarde"><span>Tarde</span></label>
+            <label><input type="radio" name="periodo" value="noite"><span>Noite</span></label>
+          </div>
+        </fieldset>
+        <button class="botao botao--cheio botao--largo" type="submit">Enviar pelo WhatsApp<svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+      <div class="pedido__feito" role="status" aria-hidden="true">
+        <p class="pedido__feito-titulo">Mensagem pronta</p>
+        <p class="pedido__feito-texto">O WhatsApp abriu numa nova aba com o texto escrito: é só enviar. Se não abriu, ligue para (94) 98403-7234.</p>
+        <button class="elo pedido__de-novo" type="button"><span>Escrever outra mensagem</span></button>
+      </div>
+    </form>
+  </div>
+</section>
